@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Пекарня «Розовый Круассан» — свежая выпечка в Краснодаре</title>
+    <meta name="description" content="Розовый Круассан — авторские круассаны, хлеб на закваске и десерты. Натуральные ингредиенты, ручная работа. Краснодар, ул. Красная, 69.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fffaf5;
+            color: #2c2418;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .header {
+            background: #ffffffea;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 16px 0;
+        }
+        .header__container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #d45a7a;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+        .nav__list {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav__link {
+            text-decoration: none;
+            color: #4a2e22;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav__link:hover { color: #d45a7a; }
+        .cart-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            position: relative;
+            color: #4a2e22;
+        }
+        #cartCount {
+            position: absolute;
+            top: -10px;
+            right: -12px;
+            background: #d45a7a;
+            color: white;
+            font-size: 0.7rem;
+            border-radius: 30px;
+            padding: 2px 7px;
+            font-weight: bold;
+        }
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+        .hero {
+            padding: 100px 0 80px;
+            background: linear-gradient(125deg, #ffe8f0 0%, #ffddd0 100%);
+        }
+        .hero__container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .hero__title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #9b3b57;
+        }
+        .hero__desc {
+            font-size: 1.1rem;
+            margin-bottom: 32px;
+            color: #6b4c3b;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn--primary {
+            background: #d45a7a;
+            color: white;
+        }
+        .btn--primary:hover {
+            background: #b84364;
+            transform: translateY(-2px);
+        }
+        .btn--outline {
+            background: transparent;
+            border: 2px solid #d45a7a;
+            color: #d45a7a;
+            margin-left: 16px;
+        }
+        .btn--outline:hover {
+            background: #d45a7a;
+            color: white;
+        }
+        .menu {
+            padding: 80px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #9b3b57;
+        }
+        .section-sub {
+            text-align: center;
+            margin-bottom: 48px;
+            color: #7e5f4e;
+        }
+        .menu__filter {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 8px 28px;
+            border: none;
+            background: #f3e5dc;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: #d45a7a;
+            color: white;
+        }
+        .menu__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 32px;
+        }
+        .menu-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: transform 0.25s;
+        }
+        .menu-card:hover { transform: translateY(-5px); }
+        .menu-card__info { padding: 20px; }
+        .menu-card__title { 
+            font-size: 1.3rem; 
+            font-weight: 600; 
+            margin-bottom: 8px; 
+            color: #d45a7a;
+            cursor: pointer;
+            transition: color 0.2s;
+            display: inline-block;
+        }
+        .menu-card__title:hover {
+            color: #b84364;
+            text-decoration: underline;
+        }
+        .menu-card__desc { color: #7a6a5a; font-size: 0.9rem; margin-bottom: 16px; }
+        .menu-card__weight { color: #b05c2e; font-size: 0.85rem; margin-bottom: 8px; font-weight: 500; }
+        .menu-card__price { font-weight: 700; font-size: 1.3rem; color: #d45a7a; margin-bottom: 16px; }
+        .add-to-cart {
+            background: #d45a7a;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 40px;
+            width: 100%;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .about {
+            background: #fff5ef;
+            padding: 80px 0;
+        }
+        .about__container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about__features {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 24px;
+        }
+        .about__features span {
+            background: #ffecdd;
+            padding: 8px 20px;
+            border-radius: 40px;
+            width: fit-content;
+        }
+        .contact {
+            padding: 80px 0;
+        }
+        .contact__container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .contact-form input, .contact-form textarea {
+            padding: 14px 18px;
+            border: 1px solid #f0cdbc;
+            border-radius: 28px;
+            font-family: inherit;
+            background: white;
+        }
+        .submit-btn {
+            background: #d45a7a;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .contact__info p {
+            margin: 18px 0;
+            font-size: 1rem;
+        }
+        .contact__info i {
+            width: 32px;
+            color: #d45a7a;
+        }
+        .contact__info a {
+            color: #2c2418;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .contact__info a:hover {
+            color: #d45a7a;
+            text-decoration: underline;
+        }
+        .contact__info .phone-link, .contact__info .email-link {
+            cursor: pointer;
+        }
+        .privacy-notice {
+            font-size: 0.75rem;
+            color: #7a6a5a;
+            margin-top: 12px;
+            text-align: center;
+        }
+        .privacy-notice a {
+            color: #d45a7a;
+            text-decoration: underline;
+        }
+        .privacy-notice a:hover {
+            color: #b84364;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            cursor: pointer;
+        }
+        .checkbox-group label {
+            font-size: 0.8rem;
+            color: #5a4a3a;
+            cursor: pointer;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: white;
+            max-width: 600px;
+            width: 90%;
+            border-radius: 36px;
+            padding: 32px;
+            position: relative;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .close-modal {
+            position: absolute;
+            right: 24px;
+            top: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.2s;
+        }
+        .close-modal:hover { color: #d45a7a; }
+        .cart-modal .close-modal { right: 24px; top: 20px; }
+        .cart-items { max-height: 380px; overflow-y: auto; margin: 20px 0; }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0e0d4;
+        }
+        .cart-total { font-weight: bold; font-size: 1.4rem; text-align: right; margin-top: 20px; }
+        .footer {
+            background: #2e241e;
+            color: #ecd9cc;
+            padding: 48px 0;
+            text-align: center;
+        }
+        .recipe-modal h3 { color: #d45a7a; margin-bottom: 15px; font-size: 1.8rem; }
+        .recipe-modal h4 { color: #9b3b57; margin: 20px 0 10px 0; font-size: 1.2rem; }
+        .recipe-modal p { margin-bottom: 12px; line-height: 1.6; }
+        .recipe-modal ul { margin-left: 20px; margin-bottom: 15px; }
+        .recipe-modal li { margin-bottom: 5px; }
+        .recipe-tag {
+            display: inline-block;
+            background: #ffecdd;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        .checkout-modal .modal-content { max-width: 500px; }
+        @media (max-width: 800px) {
+            .nav { display: none; }
+            .nav.active { display: block; width: 100%; margin-top: 20px; }
+            .nav__list { flex-direction: column; align-items: center; gap: 16px; }
+            .mobile-toggle { display: block; }
+            .hero__container, .about__container, .contact__container {
+                grid-template-columns: 1fr;
+            }
+            .hero__title { font-size: 2.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header__container">
+        <a href="#" class="logo">🥐 Розовый Круассан</a>
+        <nav class="nav" id="nav">
+            <ul class="nav__list">
+                <li><a href="#hero" class="nav__link">Главная</a></li>
+                <li><a href="#menu" class="nav__link">Меню</a></li>
+                <li><a href="#about" class="nav__link">О нас</a></li>
+                <li><a href="#contact" class="nav__link">Контакты</a></li>
+            </ul>
+        </nav>
+        <button class="cart-btn" id="cartBtn"><i class="fas fa-shopping-basket"></i><span id="cartCount">0</span></button>
+        <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+    </div>
+</header>
+
+<section class="hero" id="hero">
+    <div class="container hero__container">
+        <div class="hero__content">
+            <h1 class="hero__title">Розовый Круассан<br>нежность в каждом слое</h1>
+            <p class="hero__desc">Авторская пекарня с французским шармом. Круассаны, хлеб на закваске и десерты из натуральных продуктов. Доставка по Краснодару в течение 2 часов.</p>
+            <a href="#menu" class="btn btn--primary">Смотреть меню</a>
+            <button class="btn btn--outline" id="orderCallBtn">Оформить заказ</button>
+        </div>
+    </div>
+</section>
+
+<section class="menu" id="menu">
+    <div class="container">
+        <h2 class="section-title">Наша выпечка</h2>
+        <div class="section-sub">Румяная сдоба, хрустящие багеты и нежные пирожные</div>
+        <div class="menu__filter">
+            <button class="filter-btn active" data-filter="all">Всё</button>
+            <button class="filter-btn" data-filter="bread">Хлеб</button>
+            <button class="filter-btn" data-filter="croissant">Круассаны</button>
+            <button class="filter-btn" data-filter="pastry">Сдоба</button>
+            <button class="filter-btn" data-filter="cake">Пирожные</button>
+        </div>
+        <div class="menu__grid" id="menuGrid"></div>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <div class="container about__container">
+        <div class="about__text">
+            <h2 class="section-title">О пекарне «Розовый Круассан»</h2>
+            <p>Мы открылись в 2020 с одной идеей — делать выпечку, от которой невозможно оторваться. Французское тесто, долгая ферментация, никаких улучшителей. Наш фирменный розовый круассан готовится с добавлением натурального пюре из ягод и миндальной начинки.</p>
+            <p>Каждое утро мы печём свежие багеты, круассаны с шоколадом, фисташкой и малиной, а также десерты по авторским рецептам. Приходите в гости или заказывайте доставку — розовая упаковка в подарок к первому заказу.</p>
+            <div class="about__features">
+                <span>🥐 5 видов круассанов</span>
+                <span>🌾 Закваска от 2025 года</span>
+                <span>🚚 Бесплатная доставка от 1500₽</span>
+                <span>💖 Индивидуальные десерты под заказ</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <div class="container contact__container">
+        <div class="contact__info">
+            <h2 class="section-title">Контакты</h2>
+            <p><i class="fas fa-map-marker-alt"></i> г. Краснодар, ул. Красная, 69</p>
+            <p><i class="fas fa-phone"></i> <a href="tel:+79883395443" class="phone-link">+7 (988) 339-54-43</a></p>
+            <p><i class="fas fa-envelope"></i> <a href="mailto:ariannaryzhova1912@gmail.com" class="email-link">ariannaryzhova1912@gmail.com</a></p>
+            <p><i class="fab fa-vk"></i> <a href="https://vk.com/r_a_d19" target="_blank">@r_a_d19</a></p>
+            <p><i class="fab fa-telegram"></i> <a href="https://t.me/r_a_d19" target="_blank">@r_a_d19</a></p>
+            <p><i class="fas fa-clock"></i> Ежедневно 08:00 – 21:00</p>
+        </div>
+        <form class="contact-form" id="contactForm">
+            <input type="text" name="name" placeholder="Ваше имя" required>
+            <input type="tel" name="phone" placeholder="Телефон для связи" required>
+            <textarea name="message" rows="4" placeholder="Что хотите заказать? (состав заказа)"></textarea>
+            <div class="checkbox-group">
+                <input type="checkbox" id="privacyConsent" required>
+                <label for="privacyConsent">Я соглашаюсь на <a href="#" id="privacyLinkForm">обработку персональных данных</a></label>
+            </div>
+            <div class="privacy-notice">
+                Нажимая «Отправить заявку», вы даете согласие на обработку своих персональных данных в соответствии с <a href="#" id="privacyLinkForm2">Политикой конфиденциальности</a>
+            </div>
+            <button type="submit" class="submit-btn">Отправить заявку</button>
+        </form>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container"><p>© 2026 Пекарня «Розовый Круассан» — выпечка с душой и розовыми щечками. Краснодар, ул. Красная, 69.</p></div>
+</footer>
+
+<div id="cartModal" class="modal cart-modal">
+    <div class="modal-content"><span class="close-modal">&times;</span><h2>Корзина</h2><div id="cartItems" class="cart-items"></div><div id="cartTotal" class="cart-total"></div><button id="checkoutBtn" class="btn btn--primary" style="width:100%;">Оформить заказ</button></div>
+</div>
+
+<div id="checkoutModal" class="modal checkout-modal">
+    <div class="modal-content">
+        <span class="close-modal" id="closeCheckoutModal">&times;</span>
+        <h2>Оформление заказа</h2>
+        <form id="checkoutForm">
+            <input type="text" id="checkoutName" placeholder="Ваше имя" required style="width:100%; padding:12px; margin:10px 0; border-radius:28px; border:1px solid #f0cdbc;">
+            <input type="tel" id="checkoutPhone" placeholder="Телефон" required style="width:100%; padding:12px; margin:10px 0; border-radius:28px; border:1px solid #f0cdbc;">
+            <input type="text" id="checkoutAddress" placeholder="Адрес доставки" required style="width:100%; padding:12px; margin:10px 0; border-radius:28px; border:1px solid #f0cdbc;">
+            <textarea id="checkoutComment" rows="3" placeholder="Комментарий к заказу" style="width:100%; padding:12px; margin:10px 0; border-radius:28px; border:1px solid #f0cdbc;"></textarea>
+            <div class="checkbox-group">
+                <input type="checkbox" id="checkoutPrivacyConsent" required>
+                <label for="checkoutPrivacyConsent">Я соглашаюсь на <a href="#" id="privacyLinkCheckout">обработку персональных данных</a></label>
+            </div>
+            <button type="submit" class="btn btn--primary" style="width:100%; margin-top:15px;">Подтвердить заказ</button>
+        </form>
+    </div>
+</div>
+
+<div id="privacyModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" id="closePrivacyModal">&times;</span>
+        <h2>Политика обработки персональных данных</h2>
+        <div style="margin-top: 20px;">
+            <p><strong>1. Общие положения</strong></p>
+            <p>Настоящая политика обработки персональных данных составлена в соответствии с требованиями Федерального закона от 27.07.2006 №152-ФЗ «О персональных данных» и определяет порядок обработки персональных данных и меры по обеспечению безопасности персональных данных, предпринимаемые пекарней «Розовый Круассан» (далее — Оператор).</p>
+            
+            <p><strong>2. Основные понятия</strong></p>
+            <p>Автоматизированная обработка персональных данных — обработка персональных данных с помощью средств вычислительной техники; Блокирование персональных данных — временное прекращение обработки персональных данных; Персональные данные — любая информация, относящаяся прямо или косвенно к определенному или определяемому Пользователю сайта;</p>
+            
+            <p><strong>3. Оператор может обрабатывать следующие персональные данные Пользователя</strong></p>
+            <p>— Фамилия, имя, отчество; — Номер телефона; — Адрес электронной почты; — Адрес доставки; — Файлы cookie.</p>
+            
+            <p><strong>4. Цели обработки персональных данных</strong></p>
+            <p>— Предоставление доступа Пользователю к сервисам, информации и/или материалам, содержащимся на сайте; — Обработка заказов и доставка выпечки; — Улучшение качества обслуживания.</p>
+            
+            <p><strong>5. Правовые основания обработки персональных данных</strong></p>
+            <p>Оператор обрабатывает персональные данные Пользователя только в случае их заполнения и отправки через формы, расположенные на сайте. Заполняя соответствующие формы и отправляя свои персональные данные Оператору, Пользователь выражает свое согласие с данной политикой.</p>
+            
+            <p><strong>6. Сроки обработки персональных данных</strong></p>
+            <p>Персональные данные обрабатываются до момента ликвидации Организации либо до момента отзыва согласия Пользователем.</p>
+            
+            <p><strong>7. Контактная информация</strong></p>
+            <p>По всем вопросам, связанным с политикой обработки персональных данных, Пользователь может обратиться к Оператору по электронной почте: ariannaryzhova1912@gmail.com</p>
+            
+            <p><strong>8. Актуальность политики</strong></p>
+            <p>Настоящая Политика является общедоступной и актуальна на 2026 год.</p>
+        </div>
+    </div>
+</div>
+
+<div id="recipeModal" class="modal recipe-modal">
+    <div class="modal-content">
+        <span class="close-modal" id="closeRecipeModal">&times;</span>
+        <div id="recipeContent"></div>
+    </div>
+</div>
+
+<script>
+    const products = [
+        { id:1, name:"Багет традиционный", category:"bread", price:140, weight:"250 г", desc:"Хрустящий багет из пшеничной муки T65",
+          recipe: { time:"4 часа (с расстойкой)", calories:"265 ккал/100г", ingredients:"Мука пшеничная T65 — 500г, Вода — 350мл, Дрожжи прессованные — 5г, Соль — 10г", method:"1. Замесить тесто. 2. Расстойка 2 часа. 3. Формование багетов. 4. Расстойка 1 час. 5. Выпечка 25 мин при 240°C.", tip:"Для хрустящей корочки опрыскать духовку водой перед выпечкой." } },
+        { id:2, name:"Ржаной бородинский", category:"bread", price:180, weight:"400 г", desc:"На закваске, с тмином и кориандром",
+          recipe: { time:"12 часов", calories:"220 ккал/100г", ingredients:"Мука ржаная обдирная — 300г, Мука пшеничная 2 сорта — 200г, Закваска — 200г, Вода — 350мл, Соль — 10г, Тмин — 5г, Кориандр — 5г", method:"1. Замесить опару. 2. Через 4 часа добавить остальное. 3. Расстойка 2 часа. 4. Выпечка 50 мин при 200°C.", tip:"Готовность проверять по сухой спице." } },
+        { id:17, name:"Чиабатта", category:"bread", price:180, weight:"250 г", desc:"Итальянский хлеб с крупными порами, хрустящей корочкой",
+          recipe: { time:"14 часов", calories:"250 ккал/100г", ingredients:"Мука T65 — 500г, Вода — 400мл, Дрожжи — 2г, Соль — 12г", method:"1. Замесить жидкое тесто. 2. Ферментация 12 часов. 3. Формование. 4. Расстойка 1 час. 5. Выпечка 20 мин при 250°C.", tip:"Не месить сильно, сохранять пузырьки воздуха." } },
+        { id:18, name:"Ржаной хлеб", category:"bread", price:150, weight:"400 г", desc:"Классический ржаной хлеб на закваске",
+          recipe: { time:"10 часов", calories:"210 ккал/100г", ingredients:"Мука ржаная — 500г, Вода — 380мл, Закваска — 200г, Соль — 10г", method:"1. Смешать все ингредиенты. 2. Брожение 4 часа. 3. Формование. 4. Расстойка 2 часа. 5. Выпечка 45 мин при 220°C.", tip:"Ржаное тесто липкое — руки смачивать водой." } },
+        { id:3, name:"Круассан «Розовый»", category:"croissant", price:210, weight:"90 г", desc:"С малиной и белым шоколадом, фирменный",
+          recipe: { time:"24 часа", calories:"380 ккал/100г", ingredients:"Мука T55 — 500г, Сливочное масло — 250г, Дрожжи — 10г, Молоко — 200мл, Сахар — 50г, Соль — 8г, Малиновое пюре — 50г, Белый шоколад — 100г", method:"1. Приготовить слоёное тесто. 2. Раскатать, нарезать треугольниками. 3. Добавить малину и шоколад. 4. Скрутить. 5. Расстойка 2 часа. 6. Выпечка 15 мин при 180°C.", tip:"Масло должно быть холодным для слоистости." } },
+        { id:4, name:"Круассан с фисташкой", category:"croissant", price:230, weight:"95 г", desc:"Фисташковый крем и цельные орехи",
+          recipe: { time:"24 часа", calories:"420 ккал/100г", ingredients:"Мука T55 — 500г, Масло — 250г, Дрожжи — 10г, Молоко — 200мл, Сахар — 50г, Фисташковая паста — 100г, Фисташки рубленые — 50г", method:"1. Приготовить слоёное тесто. 2. Раскатать. 3. Нанести фисташковый крем. 4. Скрутить. 5. Посыпать рублеными фисташками. 6. Выпечка 15 мин при 180°C.", tip:"Фисташки можно слегка обжарить для аромата." } },
+        { id:9, name:"Круассан шоколадный", category:"croissant", price:200, weight:"90 г", desc:"Два вида шоколада, хрустящее тесто",
+          recipe: { time:"24 часа", calories:"390 ккал/100г", ingredients:"Мука T55 — 500г, Масло — 250г, Дрожжи — 10г, Молоко — 200мл, Сахар — 50г, Тёмный шоколад — 150г", method:"1. Приготовить слоёное тесто. 2. Разрезать на полоски. 3. Завернуть шоколад в тесто. 4. Расстойка. 5. Выпечка 15 мин при 180°C.", tip:"Использовать специальные батончики для круассанов." } },
+        { id:10, name:"Круассан с малиной", category:"croissant", price:215, weight:"90 г", desc:"Ягодное пюре и нежный крем",
+          recipe: { time:"24 часа", calories:"370 ккал/100г", ingredients:"Мука T55 — 500г, Масло — 250г, Дрожжи — 10г, Сахар — 50г, Малина свежая — 100г, Заварной крем — 100г", method:"1. Приготовить слоёное тесто. 2. Раскатать. 3. Выложить малину и крем. 4. Скрутить. 5. Выпечка 15 мин при 180°C.", tip:"Свежую малину можно заменить замороженной." } },
+        { id:11, name:"Круассан солёная карамель", category:"croissant", price:225, weight:"95 г", desc:"Морская соль, карамель, сливочное масло",
+          recipe: { time:"24 часа", calories:"400 ккал/100г", ingredients:"Мука T55 — 500г, Масло — 250г, Дрожжи — 10г, Карамель — 150г, Морская соль — 5г", method:"1. Приготовить слоёное тесто. 2. Раскатать. 3. Выложить карамель. 4. Скрутить. 5. Посыпать солью. 6. Выпечка 15 мин при 180°C.", tip:"Соль добавлять только перед выпечкой." } },
+        { id:12, name:"Бриошь с шоколадом", category:"pastry", price:160, weight:"100 г", desc:"Воздушная сдоба с кусочками шоколада",
+          recipe: { time:"5 часов", calories:"360 ккал/100г", ingredients:"Мука — 400г, Яйца — 4шт, Масло сливочное — 200г, Сахар — 50г, Дрожжи — 10г, Шоколадные капли — 100г", method:"1. Замесить сдобное тесто. 2. Брожение 2 часа. 3. Добавить шоколад. 4. Формование. 5. Расстойка. 6. Выпечка 20 мин при 180°C.", tip:"Масло добавлять постепенно." } },
+        { id:13, name:"Плетёнка с маком", category:"pastry", price:145, weight:"120 г", desc:"Дрожжевая плетёнка, маковая начинка",
+          recipe: { time:"4 часа", calories:"320 ккал/100г", ingredients:"Мука — 500г, Дрожжи — 10г, Молоко — 250мл, Сахар — 80г, Мак — 100г", method:"1. Замесить тесто. 2. Раскатать. 3. Нанести маковую начинку. 4. Сплести косичку. 5. Расстойка. 6. Выпечка 25 мин при 180°C.", tip:"Мак предварительно запарить." } },
+        { id:14, name:"Рогалик с вишней", category:"pastry", price:130, weight:"80 г", desc:"Песочное тесто, вишнёвый джем",
+          recipe: { time:"2 часа", calories:"310 ккал/100г", ingredients:"Мука — 300г, Масло — 150г, Сахар — 50г, Яйцо — 1шт, Вишнёвый джем — 150г", method:"1. Замесить песочное тесто. 2. Раскатать. 3. Нарезать треугольниками. 4. Выложить джем. 5. Скрутить. 6. Выпечка 15 мин при 200°C.", tip:"Тесто не месить долго, иначе будет жёстким." } },
+        { id:15, name:"Сдобная булочка с корицей", category:"pastry", price:125, weight:"90 г", desc:"Мягкая булочка с корицей и сахарной глазурью",
+          recipe: { time:"3 часа", calories:"340 ккал/100г", ingredients:"Мука — 400г, Дрожжи — 10г, Молоко — 200мл, Сахар — 100г, Корица — 15г", method:"1. Замесить тесто. 2. Раскатать. 3. Посыпать корицей с сахаром. 4. Скрутить рулет. 5. Нарезать. 6. Выпечка 20 мин при 180°C. 7. Полить глазурью.", tip:"Глазурь — сахарная пудра с лимонным соком." } },
+        { id:16, name:"Булочка «Синнабон мини»", category:"pastry", price:175, weight:"110 г", desc:"Уменьшенная версия классического синнабона",
+          recipe: { time:"3 часа", calories:"380 ккал/100г", ingredients:"Мука — 500г, Дрожжи — 10г, Молоко — 250мл, Масло — 100г, Сахар — 150г, Корица — 20г, Сливочный сыр — 100г для глазури", method:"1. Замесить тесто. 2. Раскатать. 3. Смазать маслом, посыпать корицей с сахаром. 4. Скрутить. 5. Нарезать. 6. Выпечка 25 мин. 7. Полить глазурью из сыра.", tip:"Глазурь наносить на горячие булочки." } },
+        { id:5, name:"Чизкейк «Нежность»", category:"cake", price:350, weight:"180 г", desc:"Нью-Йорк с ванилью и ягодным соусом",
+          recipe: { time:"6 часов", calories:"450 ккал/100г", ingredients:"Сливочный сыр — 600г, Печенье — 200г, Масло — 100г, Сахар — 150г, Яйца — 3шт, Сливки — 200мл", method:"1. Сделать основу из печенья. 2. Взбить сыр с сахаром. 3. Добавить яйца и сливки. 4. Выпекать на водяной бане 1 час. 5. Охлаждать 4 часа.", tip:"Не открывать духовку при выпекании." } },
+        { id:6, name:"Трюфельный эклер", category:"cake", price:190, weight:"80 г", desc:"Заварной с шоколадным ганашем",
+          recipe: { time:"2 часа", calories:"380 ккал/100г", ingredients:"Мука — 100г, Масло — 80г, Вода — 160мл, Яйца — 3шт, Шоколад — 150г, Сливки — 150мл", method:"1. Сварить заварное тесто. 2. Отсадить эклеры. 3. Выпекать. 4. Приготовить ганаш. 5. Наполнить эклеры.", tip:"Шприцевать тесто при остывании до 60°C." } },
+        { id:19, name:"Пирожное «Картошка»", category:"cake", price:95, weight:"90 г", desc:"Бисквитно-кремовое пирожное, классика",
+          recipe: { time:"4 часа", calories:"410 ккал/100г", ingredients:"Бисквит — 300г, Сгущёнка — 200г, Масло сливочное — 150г, Какао — 30г", method:"1. Измельчить бисквит в крошку. 2. Смешать с маслом и сгущёнкой. 3. Сформировать картошки. 4. Обвалять в какао. 5. Охладить 2 часа.", tip:"Можно добавить коньяк или орехи." } },
+        { id:20, name:"Эклеры", category:"cake", price:110, weight:"80 г", desc:"Заварные с заварным кремом, два в упаковке",
+          recipe: { time:"2 часа", calories:"350 ккал/100г", ingredients:"Мука — 100г, Масло — 80г, Вода — 160мл, Яйца — 3шт, Молоко — 500мл, Желтки — 4шт, Сахар — 150г", method:"1. Сварить заварное тесто. 2. Отсадить эклеры. 3. Выпекать. 4. Сварить заварной крем. 5. Наполнить.", tip:"Крем должен быть густым." } },
+        { id:21, name:"Пирожное «Шу»", category:"cake", price:130, weight:"70 г", desc:"Воздушное заварное с кремом пломбир",
+          recipe: { time:"2 часа", calories:"370 ккал/100г", ingredients:"Мука — 100г, Масло — 80г, Вода — 160мл, Яйца — 3шт, Пломбир — 200г", method:"1. Сварить заварное тесто. 2. Отсадить шарики. 3. Выпекать. 4. Наполнить мороженым. 5. Сразу подавать.", tip:"Готовить порционно, не хранить." } }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem('pinkCroissantCart')) || [];
+    let currentFilter = 'all';
+
+    function renderMenu() {
+        const grid = document.getElementById('menuGrid');
+        let filtered = products;
+        if (currentFilter !== 'all') {
+            filtered = products.filter(p => p.category === currentFilter);
+        }
+        grid.innerHTML = filtered.map(p => `
+            <div class="menu-card">
+                <div class="menu-card__info">
+                    <h3 class="menu-card__title" data-id="${p.id}">${p.name}</h3>
+                    <p class="menu-card__desc">${p.desc}</p>
+                    <div class="menu-card__weight">${p.weight}</div>
+                    <div class="menu-card__price">${p.price} ₽</div>
+                    <button class="add-to-cart" data-id="${p.id}">В корзину</button>
+                </div>
+            </div>
+        `).join('');
+        
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', (e) => addToCart(parseInt(btn.dataset.id)));
+        });
+        
+        document.querySelectorAll('.menu-card__title').forEach(title => {
+            title.addEventListener('click', (e) => {
+                const id = parseInt(title.dataset.id);
+                showRecipe(id);
+            });
+        });
+    }
+
+    function showRecipe(id) {
+        const product = products.find(p => p.id === id);
+        if (product && product.recipe) {
+            const recipeHtml = `
+                <h3>${product.name}</h3>
+                <div style="margin-bottom: 15px;">
+                    <span class="recipe-tag">🕒 ${product.recipe.time}</span>
+                    <span class="recipe-tag">🔥 ${product.recipe.calories}</span>
+                    <span class="recipe-tag">⚖️ ${product.weight}</span>
+                </div>
+                <h4>📝 Ингредиенты:</h4>
+                <p>${product.recipe.ingredients}</p>
+                <h4>👨‍🍳 Способ приготовления:</h4>
+                <p>${product.recipe.method}</p>
+                <h4>💡 Полезный совет:</h4>
+                <p>${product.recipe.tip}</p>
+                <div style="margin-top: 20px; text-align: center;">
+                    <button class="btn btn--primary" id="addFromRecipeBtn" data-id="${product.id}">Добавить в корзину</button>
+                </div>
+            `;
+            document.getElementById('recipeContent').innerHTML = recipeHtml;
+            document.getElementById('recipeModal').style.display = 'flex';
+            
+            document.getElementById('addFromRecipeBtn')?.addEventListener('click', () => {
+                addToCart(product.id);
+                document.getElementById('recipeModal').style.display = 'none';
+            });
+        }
+    }
+
+    function addToCart(id) {
+        const product = products.find(p => p.id === id);
+        const existing = cart.find(i => i.id === id);
+        if(existing) existing.quantity++;
+        else cart.push({...product, quantity:1});
+        saveCart();
+        showTemporaryMessage();
+    }
+
+    function saveCart() {
+        localStorage.setItem('pinkCroissantCart', JSON.stringify(cart));
+        document.getElementById('cartCount').innerText = cart.reduce((s,i) => s + i.quantity, 0);
+        updateCartUI();
+    }
+
+    function showTemporaryMessage() {
+        let msg = document.getElementById('cartMsg');
+        if(!msg) {
+            msg = document.createElement('div');
+            msg.id = 'cartMsg';
+            msg.style.position = 'fixed';
+            msg.style.bottom = '20px';
+            msg.style.right = '20px';
+            msg.style.background = '#d45a7a';
+            msg.style.color = 'white';
+            msg.style.padding = '10px 20px';
+            msg.style.borderRadius = '40px';
+            msg.style.zIndex = '1000';
+            document.body.appendChild(msg);
+        }
+        msg.innerText = '✓ Добавлено в корзину';
+        msg.style.display = 'block';
+        setTimeout(() => { msg.style.display = 'none'; }, 1500);
+    }
+
+    function updateCartUI() {
+        const container = document.getElementById('cartItems');
+        if(!container) return;
+        if(cart.length === 0) { container.innerHTML = '<p>Корзина пуста</p>'; document.getElementById('cartTotal').innerHTML = 'Итого: 0 ₽'; return; }
+        container.innerHTML = cart.map(item => `
+            <div class="cart-item">
+                <span>${item.name} (${item.weight}) x${item.quantity}</span>
+                <span>${item.price * item.quantity} ₽</span>
+                <button class="remove-item" data-id="${item.id}" style="background:none; border:none; color:#d45a7a;">❌</button>
+            </div>
+        `).join('');
+        const total = cart.reduce((s,i) => s + i.price * i.quantity, 0);
+        document.getElementById('cartTotal').innerHTML = `Итого: ${total} ₽`;
+        document.querySelectorAll('.remove-item').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = parseInt(btn.dataset.id);
+                const idx = cart.findIndex(i => i.id === id);
+                if(idx !== -1) cart.splice(idx,1);
+                saveCart();
+                document.getElementById('cartCount').innerText = cart.reduce((s,i) => s + i.quantity, 0);
+            });
+        });
+    }
+
+    function showPrivacyModal() {
+        document.getElementById('privacyModal').style.display = 'flex';
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = btn.dataset.filter;
+            renderMenu();
+        });
+    });
+
+    const cartModal = document.getElementById('cartModal');
+    const checkoutModal = document.getElementById('checkoutModal');
+    const recipeModal = document.getElementById('recipeModal');
+    const privacyModal = document.getElementById('privacyModal');
+    
+    document.getElementById('cartBtn').onclick = () => { updateCartUI(); cartModal.style.display = 'flex'; };
+    
+    document.getElementById('checkoutBtn').onclick = () => {
+        if(cart.length === 0) {
+            alert('Корзина пуста. Добавьте товары перед оформлением заказа.');
+            return;
+        }
+        cartModal.style.display = 'none';
+        checkoutModal.style.display = 'flex';
+    };
+    
+    document.getElementById('closeCheckoutModal').onclick = () => checkoutModal.style.display = 'none';
+    
+    document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const consent = document.getElementById('checkoutPrivacyConsent').checked;
+        if(!consent) {
+            alert('Подтвердите согласие на обработку персональных данных');
+            return;
+        }
+        alert('Спасибо за заказ! Наш менеджер свяжется с вами для подтверждения.');
+        cart = [];
+        saveCart();
+        checkoutModal.style.display = 'none';
+        updateCartUI();
+    });
+    
+    document.querySelectorAll('.close-modal').forEach(close => {
+        close.onclick = () => {
+            cartModal.style.display = 'none';
+            recipeModal.style.display = 'none';
+            privacyModal.style.display = 'none';
+            checkoutModal.style.display = 'none';
+        };
+    });
+    document.getElementById('closeRecipeModal').onclick = () => recipeModal.style.display = 'none';
+    document.getElementById('closePrivacyModal').onclick = () => privacyModal.style.display = 'none';
+    
+    window.onclick = (e) => { 
+        if(e.target === cartModal) cartModal.style.display = 'none';
+        if(e.target === recipeModal) recipeModal.style.display = 'none';
+        if(e.target === privacyModal) privacyModal.style.display = 'none';
+        if(e.target === checkoutModal) checkoutModal.style.display = 'none';
+    };
+    
+    document.getElementById('contactForm').addEventListener('submit', async(e) => {
+        e.preventDefault();
+        const consent = document.getElementById('privacyConsent').checked;
+        if(!consent) {
+            alert('Подтвердите согласие на обработку персональных данных');
+            return;
+        }
+        alert('Заявка отправлена! Мы перезвоним вам в ближайшее время.');
+        e.target.reset();
+        document.getElementById('privacyConsent').checked = false;
+    });
+    
+    document.getElementById('orderCallBtn').onclick = () => document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+    document.getElementById('mobileToggle').onclick = () => document.getElementById('nav').classList.toggle('active');
+    
+    document.getElementById('privacyLinkForm').onclick = (e) => { e.preventDefault(); showPrivacyModal(); };
+    document.getElementById('privacyLinkForm2').onclick = (e) => { e.preventDefault(); showPrivacyModal(); };
+    document.getElementById('privacyLinkCheckout').onclick = (e) => { e.preventDefault(); showPrivacyModal(); };
+
+    renderMenu();
+    saveCart();
+</script>
+</body>
+</html>
